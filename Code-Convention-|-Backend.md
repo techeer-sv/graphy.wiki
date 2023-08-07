@@ -1,0 +1,105 @@
+- [Dto](#dto)
+- [Mapper](#mapper)
+- [Annotation](#annotation)
+  * [Entity](#entity)
+  * [Dto](#dto-1)
+- [Naming](#naming)
+  * [변수](#------)
+  * [Controller 내의 Method](#--controller----method--)
+  * [Service 내의 Method](#--service----method--)
+- [ETC](#etc)
+  * [다른 도메인의 기능이 필요한 경우](#------------------)
+  * [@Configuration](#-configuration)
+
+## Dto
+
+- **📂 위치**
+    - dto.request / dto.response 패키지 내 클래스 생성
+    - 1 dto 1 class
+    - ex) `package com.graphy.backend.domain.comment.dto.request;`
+- **🏷️ Naming**
+    - 행위+도메인+request/response
+    - ex) `CreateCommentRequest`, `GetAllProjectsResponse`
+
+## Mapper
+
+- **📂 위치**
+    - dto 클래스 내에 함수로 생성
+- **🏷️ Naming**
+    - Entity → Dto
+        - `from` (인자 값 1개일 경우)
+        - `of` (인자 값 2개 이상일 경우)
+    - Dto → Entity
+        - `toEntity`
+
+## Annotation
+
+### Entity
+
+```java
+@Entity
+@Getter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+```
+
+### Dto
+
+```java
+@Getter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+```
+
+## Naming
+
+### **변수**
+
+- 특정 클래스 내의 변수
+    - 변수 Type의 첫 번째 문자만 소문자로 변환
+    - ex) private final MemberRepository memberRepository;
+- 보통의 임시 변수
+    - 그 변수의 사용 의도를 알아낼 수 있도록 명명
+    - 되도록이면 한 문자로 이루어진 변수 이름 피하기
+
+### **Controller 내의 Method**
+
+만약 이 네이밍 규칙을 따를 경우에 가독성이 떨어지는 경우가 발생한다면, 가독성이 더 좋은 네이밍을 가져가는 것을 권장합니다.
+
+- 도메인 OR 목적어 + 접미사
+    - 도메인+List() – 목록 조회 유형
+    - 도메인+Details() – 단일 상세 조회 유형
+    - 도메인+Save() – 등록/수정/삭제 가 동시에 일어나는 유형
+    - 도메인+Add() – 등록만 하는 유형
+    - 도메인+Modify() – 수정만 하는 유형
+    - 도메인+Remove() – 삭제만 하는 유형
+
+### **Service 내의 Method**
+
+- 접두사 + 도메인 OR 목적어
+    - find+도메인() - 조회 유형
+    - add+도메인() - 등록 유형
+    - modify+도메인() - 변경 유형
+    - remove+도메인() - 삭제 유형
+    - save+도메인() – 등록/수정/삭제 가 동시에 일어나는 유형
+
+## ETC
+
+### 다른 도메인의 기능이 필요한 경우
+
+Service 내에서 다른 도메인의 Service 참조
+
+### @Configuration
+
+`@EnableJpaAuditing`, `@EnableWebMvc` 등 Configuration 관련 어노테이션은 메인 어플리케이션이 아닌 따로 Configuration 파일을 생성해 관리
+
+example
+
+```java
+@Configuration
+@EnableJpaAuditing
+public class JpaConfig {
+}
+```
