@@ -20,6 +20,42 @@
 - **🏷️ Naming**
     - 행위+도메인+request/response
     - ex) `CreateCommentRequest`, `GetAllProjectsResponse`
+- **🔁 Entity, DTO 변환 Format**
+    - Request
+    ```java
+    @Getter
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public class {행위}{도메인}Request {
+
+
+        public {도메인} toEntity() {
+            return Comment.builder()
+                    ...
+                    .build();
+        }
+    }
+ 
+    ```
+    - Response
+    ```java
+    @Getter
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public class {행위}{도메인}Response {
+
+
+        public static {행위}{도메인}Response {from OR of}() {
+                return Comment.builder()
+                        ...
+                        .build();
+                }
+            }
+ 
+    ```
+    
 
 ## Mapper
 
