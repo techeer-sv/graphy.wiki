@@ -19,7 +19,7 @@
 ### 🔍 Temporary Variables
 - 임시 변수명은 변수의 용도를 알 수 있도록 작명하며, 한 문자 변수명은 피한다.
 ### 🔄 Array Destructuring (State 선언)
-- 배열 Destructuring을 사용하여 state를 선언할 때 모든 아이템은 camelCase로 작성하고, setter 함수 앞에 "set"을 붙여 작성.
+- 배열 구조 분해 할당(Destructuring)을 사용하여 state를 선언할 때 모든 아이템은 camelCase로 작성하고, setter 함수 앞에 "set"을 붙여 작성.
 ```typescript
 const [projectId, setProjectId] = useState<number>(0);
 ```
@@ -37,7 +37,7 @@ type FollowModalProps = {
 };
 ```
 ## ✉️ Props Handling
-- 프롭스(props)는 구조 분해 할당(destructuring)을 통해 다루며, 커스텀 타입 이름은 컴포넌트 이름 뒤에 "Props"를 붙여 작성.
+- props는 구조 분해 할당(Destructuring)을 통해 다루며, 커스텀 타입 이름은 컴포넌트 이름 뒤에 "Props"를 붙여 작성.
 ```typescript
 function followModal({ onClickToggleModal, isFollowing }: FollowModalProps) { ... }
 ```
