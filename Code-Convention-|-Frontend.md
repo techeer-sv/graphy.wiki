@@ -1,5 +1,3 @@
-# Table of Contents
-
 - [🧹 Prettier && Eslint Rules](#-prettier--eslint-rules)
 - [🏗 Component Structure](#-component-structure)
 - [🏷️ Naming Conventions](#️-naming-conventions)
