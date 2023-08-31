@@ -124,6 +124,10 @@
 
 ## ETC
 
+### 쿼리 작성 시
+- 복잡한 join이 필요한 경우 or 가독성이 떨어지는 쿼리 -> QueryDSL 사용
+- 그 외의 경우 -> @Query 어노테이션 또는 JPARepository 사용
+
 ### 다른 도메인의 기능이 필요한 경우
 
 Service 내에서 다른 도메인의 Service 참조
