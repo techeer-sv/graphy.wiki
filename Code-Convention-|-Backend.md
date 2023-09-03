@@ -122,9 +122,9 @@
     - remove+도메인() - 삭제 유형
     - save+도메인() – 등록/수정/삭제 가 동시에 일어나는 유형
 
-- 유효성 검사 Method
-중복 데이터인지 등을 확인하는 Method
-check[목적어][검사하려는 행위]
+- 유효성 검사 Method  
+    - 중복 데이터인지 등을 확인하는 Method  
+    - check[목적어][검사하려는 행위]  
 ex) checkMemberDuplicated
 
 ## ETC
