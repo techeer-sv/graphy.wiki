@@ -149,3 +149,44 @@ example
 public class JpaConfig {
 }
 ```
+
+## REST Docs
+
+### 기본
+
+- `{도메인}/{메서드}/{성공 OR 실패}/{실패 원인}` 형식 사용
+- c****amelCase**** 적용
+
+```jsx
+{도메인}/{메서드}/{성공 OR 실패}/{실패 원인}
+
+ex)
+auth/signUp/success
+auth/signUp/fail/emptyEmail (회원가입 시 이메일이 공백인 경우)
+```
+
+### 메서드명
+
+`Controller 내의 Method`를 따름
+
+- 회원가입 : signIn
+- 로그인 : signUp
+- 목록 조회 유형 : list
+- 단일 상세 조회 : detail
+- 등록/수정/삭제 가 동시에 일어나는 유형 : save
+- 등록만 하는 유형 : add
+- 수정 : modify
+- 삭제 : remove
+
+### 실패 원인
+
+- 없는 값 : emptyXxx
+- 잘못된 값 : invalidXxx
+- 인증 실패 : unauthorizedMember
+- 자격 없음 : forbiddenMember
+
+### 도메인명으로 설명이 부족한 경우 (ex. 마이페이지, 답글)
+
+- 도메인에서 한 단계 더 추가
+- ex) member/mypage/detail/success
+- ex) comment/reComment/add/success
