@@ -7,10 +7,19 @@
   * [변수](#------)
   * [Controller 내의 Method](#--controller----method--)
   * [Service 내의 Method](#--service----method--)
+- [QueryDSL](#querydsl)
+  * [QueryDSL return type: Dto](#querydsl-return-type--dto)
+    + [QueryDSL의 반환 Dto 생성자](#querydsl-----dto----)
+    + [return type 예시](#return-type---)
 - [ETC](#etc)
+  * [쿼리 작성 시](#-------)
   * [다른 도메인의 기능이 필요한 경우](#------------------)
   * [@Configuration](#-configuration)
-
+- [REST Docs](#rest-docs)
+  * [기본](#--)
+  * [메서드명](#----)
+  * [실패 원인](#-----)
+  * [도메인명으로 설명이 부족한 경우 (ex. 마이페이지, 답글)](#-------------------ex-----------)
 ## Dto
 
 - **📂 위치**
@@ -126,6 +135,25 @@
     - 중복 데이터인지 등을 확인하는 Method  
     - check[목적어][검사하려는 행위]  
 ex) checkMemberDuplicated
+
+
+## QueryDSL
+### QueryDSL return type: Dto
+#### QueryDSL의 반환 Dto 생성자
+```java
+@QueryProjection
+public MemberDto(String username, int age) {
+    this.username = username;
+    this.age = age;
+}
+```
+#### return type 예시
+```java
+queryFactory
+    .select(new QMemberDto(member.username, member.age))
+    .from(member)
+    .fetch();
+```
 
 ## ETC
 
