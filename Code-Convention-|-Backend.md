@@ -116,8 +116,9 @@ ex) checkMemberDuplicated
 
 
 ## QueryDSL
-### QueryDSL return type: Dto
-#### QueryDSL의 반환 Dto 생성자
+### QueryDSL return type: DTO
+#### QueryDSL의 반환 DTO 생성자
+
 ```java
 @QueryProjection
 public MemberDto(String username, int age) {
@@ -125,6 +126,16 @@ public MemberDto(String username, int age) {
     this.age = age;
 }
 ```
+
+#### QueryDSL의 반환 DTO 어노테이션
+
+```java
+@Getter
+@Builder
+@NoArgsConstructor
+```
+
+
 #### return type 예시
 ```java
 queryFactory
